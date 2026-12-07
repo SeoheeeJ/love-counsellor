@@ -1263,7 +1263,8 @@ with gr.Blocks(title="LOVE Counsellor") as demo:
 
 if __name__ == "__main__":
     q = demo.queue(default_concurrency_limit=8)
-    if IN_COLAB:
-        q.launch(share=True, debug=True)  # 출력되는 public URL을 두 사람이 각각 열기
-    else:
-        q.launch(server_name="0.0.0.0", server_port=7860)
+    port = int(os.environ.get("PORT", 7860))
+    q.launch(
+        server_name="0.0.0.0",
+        server_port=port
+    )
